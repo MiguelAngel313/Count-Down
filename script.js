@@ -90,18 +90,23 @@ function mostarTiempo(){
         try{
             let fechaActual = new Date();
             let fechaEvento = recuperarFecha() || null;
-            let tiempoRestanteMs = fechaEvento - fechaActual;
-            let dias = tiempoRestanteMs / 24;
-            let horas = dias / 60;
-            let minutos = horas / 60;
-            let segundos = minutos / 1000;
+            let ms = fechaEvento - fechaActual ;
+            
+            let segundos = Math.floor(ms / 1000) % 60;
+            let minutos = Math.floor(segundos / 60) % 60;
+            let horas = Math.floor(minutos / 60) % 24;
+            let dias = Math.floor(horas / 24)
+
             tiempo.textContent = `${dias}:${horas}:${minutos}:${segundos}`;
+
+            console.log('Tiempo restante:', ms);
+
         }catch{
             console.log('No hay una fecha valida para mostrar.');
         }
     //}
 }
 
-setInterval(mostarTiempo(), 1000);
+//setInterval(mostarTiempo, 1000);
 
 //Solucionar problema para mostrar el tiempo y modificar formula para obtener los dias, horas, minutos y segundos. 
