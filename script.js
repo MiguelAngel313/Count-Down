@@ -1,9 +1,12 @@
 const titulo = document.getElementById('titulo');
 const input = document.getElementById('fecha');
 const boton = document.getElementById('boton');
+const dia = document.getElementById('dias'); 
+const hora = document.getElementById('horas'); 
+const minuto = document.getElementById('minutos'); 
+const segundo = document.getElementById('segundos'); 
 
 cargaDisplay();
-localStorage.clear();
 
 
 boton.addEventListener('click', () => {
@@ -85,32 +88,37 @@ function cargaDisplay(){
 }
 
 function mostarTiempo(){
-    const tiempo = document.getElementById('tiempo');
-    
+
+    if(recuperarFecha()!=null){
         try{
             let fechaActual = new Date().getTime();
             let fechaEvento = new Date(recuperarFecha()).getTime();
             let diferencia = fechaEvento - fechaActual;
             
             
-
+            
             let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
             let horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             let minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
             let segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
-
+            
             dias = dias.toString().padStart(2, "0");
             horas = horas.toString().padStart(2, "0");
             minutos = minutos.toString().padStart(2, "0");
             segundos = segundos.toString().padStart(2, "0");
-
-            tiempo.textContent = `${dias}:${horas}:${minutos}:${segundos}`;
-
+            
+            dia.textContent = `${dias}`;
+            hora.textContent = `${horas}`;
+            minuto.textContent = `${minutos}`;
+            segundo.textContent = `${segundos}`;
+            
+            
         }catch{
             console.log('No hay una fecha valida para mostrar.');
         }
+    }
 }
 
 setInterval(mostarTiempo, 1000);
 
-//Solucionar problema para mostrar el tiempo y modificar formula para obtener los dias, horas, minutos y segundos. 
+// Implementar boton para poder elegir una nueva fecha y controlar que el tiempo nunca sea negativo.
