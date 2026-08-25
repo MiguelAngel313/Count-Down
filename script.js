@@ -62,13 +62,14 @@ function parsearFecha(fechaIntroducida){
 }
 
 function recuperarFecha(){
+    let fecha = null;
     try{
-        let fecha = JSON.parse(localStorage.getItem('fecha'));
+        fecha = JSON.parse(localStorage.getItem('fecha'));
         console.log('La fecha recuperada es: ', fecha);
-        return fecha;
     }catch{
         console.log('No se ha podido recuperar la fecha.');
     }
+    return fecha;
 }
 
 function cargaDisplay(){
@@ -86,27 +87,30 @@ function cargaDisplay(){
 function mostarTiempo(){
     const tiempo = document.getElementById('tiempo');
     
-   // if(){
         try{
-            let fechaActual = new Date();
-            let fechaEvento = recuperarFecha() || null;
-            let ms = fechaEvento - fechaActual ;
+            let fechaActual = new Date().getTime();
+            let fechaEvento = new Date(recuperarFecha()).getTime();
+            let diferencia = fechaEvento - fechaActual;
             
-            let segundos = Math.floor(ms / 1000) % 60;
-            let minutos = Math.floor(segundos / 60) % 60;
-            let horas = Math.floor(minutos / 60) % 24;
-            let dias = Math.floor(horas / 24)
+            
+
+            let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            let horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            let segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            dias = dias.toString().padStart(2, "0");
+            horas = horas.toString().padStart(2, "0");
+            minutos = minutos.toString().padStart(2, "0");
+            segundos = segundos.toString().padStart(2, "0");
 
             tiempo.textContent = `${dias}:${horas}:${minutos}:${segundos}`;
-
-            console.log('Tiempo restante:', ms);
 
         }catch{
             console.log('No hay una fecha valida para mostrar.');
         }
-    //}
 }
 
-//setInterval(mostarTiempo, 1000);
+setInterval(mostarTiempo, 1000);
 
 //Solucionar problema para mostrar el tiempo y modificar formula para obtener los dias, horas, minutos y segundos. 
