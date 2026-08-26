@@ -1,10 +1,12 @@
 const titulo = document.getElementById('titulo');
 const input = document.getElementById('fecha');
 const boton = document.getElementById('boton');
+const cambiar = document.getElementById('cambiar');
 const dia = document.getElementById('dias'); 
 const hora = document.getElementById('horas'); 
 const minuto = document.getElementById('minutos'); 
-const segundo = document.getElementById('segundos'); 
+const segundo = document.getElementById('segundos');
+const tiempo = document.getElementById('tiempo');
 
 cargaDisplay();
 
@@ -13,8 +15,12 @@ boton.addEventListener('click', () => {
     if(comprobarFechaValida(input.value)){
         //Implementar mas funciones para modificar el display y cambiar a la siguiente pantalla. Agregar local storage para guardar la fecha original.
     }
-})
+});
 
+cambiar.addEventListener('click', () => {
+    localStorage.clear();
+    cargaDisplay();
+});
 
 
 function cambiarTitulo(){
@@ -79,11 +85,16 @@ function cargaDisplay(){
     if(recuperarFecha()){
         input.style.display = 'none';
         boton.style.display = 'none';
+        tiempo.style.display = 'flex';
+        cambiar.style.display = 'block';
         cambiarTitulo();
     }
     else{
         input.style.display = 'block';
         boton.style.display = 'block';
+        tiempo.style.display = 'none';
+        cambiar.style.display = 'none';
+        cambiarTitulo();
     }
 }
 
@@ -121,4 +132,4 @@ function mostarTiempo(){
 
 setInterval(mostarTiempo, 1000);
 
-// Implementar boton para poder elegir una nueva fecha y controlar que el tiempo nunca sea negativo.
+// Ajustar estilos de botones e input de fecha.
