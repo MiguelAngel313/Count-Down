@@ -1,6 +1,6 @@
 const titulo = document.getElementById('titulo');
 const input = document.getElementById('fecha');
-const boton = document.getElementById('boton');
+const aceptar = document.getElementById('aceptar');
 const cambiar = document.getElementById('cambiar');
 const dia = document.getElementById('dias'); 
 const hora = document.getElementById('horas'); 
@@ -11,7 +11,7 @@ const tiempo = document.getElementById('tiempo');
 cargaDisplay();
 
 
-boton.addEventListener('click', () => {
+aceptar.addEventListener('click', () => {
     if(comprobarFechaValida(input.value)){
         //Implementar mas funciones para modificar el display y cambiar a la siguiente pantalla. Agregar local storage para guardar la fecha original.
     }
@@ -84,14 +84,14 @@ function recuperarFecha(){
 function cargaDisplay(){
     if(recuperarFecha()){
         input.style.display = 'none';
-        boton.style.display = 'none';
+        aceptar.style.display = 'none';
         tiempo.style.display = 'flex';
         cambiar.style.display = 'block';
         cambiarTitulo();
     }
     else{
         input.style.display = 'block';
-        boton.style.display = 'block';
+        aceptar.style.display = 'block';
         tiempo.style.display = 'none';
         cambiar.style.display = 'none';
         cambiarTitulo();
@@ -100,7 +100,7 @@ function cargaDisplay(){
 
 function mostarTiempo(){
 
-    if(recuperarFecha()!=null){
+    if(recuperarFecha()!=null && comprobarFechaValida(input.value)){
         try{
             let fechaActual = new Date().getTime();
             let fechaEvento = new Date(recuperarFecha()).getTime();
@@ -128,8 +128,14 @@ function mostarTiempo(){
             console.log('No hay una fecha valida para mostrar.');
         }
     }
+    else if(diferencia <= 0){
+        titulo.textContent = 'Es hoy!!!!';
+        dia.textContent = '0';
+        hora.textContent = '0';
+        minuto.textContent = '0';
+        segundo.textContent = '0';
+        localStorage.clear();
+    }
 }
 
 setInterval(mostarTiempo, 1000);
-
-// Ajustar estilos de botones e input de fecha.

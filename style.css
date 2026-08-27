@@ -9,8 +9,8 @@
 }
 
 body{
-    min-width: 100vw;
-    min-height: 100vh;
+    width: 100vw;
+    height: 100vh;
     margin: 0 auto;
     padding: 1vw;
     background: var(--clr-azul-claro);
@@ -27,7 +27,9 @@ main{
     flex-direction: column;
     font-size: xx-large;
     min-width: 100%;
-    min-height: 100%;
+    height: 100%;
+    gap: 5vw;
+
 }
 
 #tiempo{
@@ -45,7 +47,7 @@ main{
 #tiempo div{
     border-radius: 10px;
     padding: 2px;
-    box-shadow: 4px 4px 8px black, inset 4px 4px 4px rgba(255, 255, 255, 0.6);
+    box-shadow: 2px 2px 4px rgb(33, 33, 33), inset 2px 2px 2px #cbe5ff, inset -2px -2px 4px rgb(33, 33, 33);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -68,5 +70,20 @@ span{
     /* text-shadow: 2px 2px 2px rgb(63, 63, 63); */
 }
 
+input[type='date']{
+    border: none;
+    border-radius: 10px;
+    font-size: xx-large;
+}
+
+button{
+    font-size: large;
+    border: none;
+    border-radius: 10px;
+    padding: 7px;
+    font-weight: 500;
+    background: var(--clr-clarito);
+    box-shadow: 2px 2px 4px rgb(33, 33, 33), inset 2px 2px 2px #cbe5ff, inset -2px -2px 4px rgb(33, 33, 33);
+}
 
 
