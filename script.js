@@ -7,13 +7,16 @@ const hora = document.getElementById('horas');
 const minuto = document.getElementById('minutos'); 
 const segundo = document.getElementById('segundos');
 const tiempo = document.getElementById('tiempo');
+let haPasado = false;
 
 cargaDisplay();
 
 
 aceptar.addEventListener('click', () => {
     if(comprobarFechaValida(input.value)){
-        //Implementar mas funciones para modificar el display y cambiar a la siguiente pantalla. Agregar local storage para guardar la fecha original.
+        haPasado = true;
+    }else{
+        haPasado = false;
     }
 });
 
@@ -28,7 +31,7 @@ function cambiarTitulo(){
         titulo.textContent = 'Tiempo restante para el evento:';
     }
     else{
-        titulo.textContent = 'Introduce una fecha';
+        titulo.textContent = 'Introduce una fecha:';
     }
 }
 
@@ -47,6 +50,11 @@ function comprobarFechaValida(fechaIntroducida){
         }
         else{
             resultado = false;
+            if(!haPasado){
+                window.alert('La fecha debe ser superior a la actual.😋');
+            }else{
+                titulo.textContent = 'El día es hoyyyy!!!';
+            }
         }
     }catch{
         console.log('La fecha no cumple los requisitos.');
